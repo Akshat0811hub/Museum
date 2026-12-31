@@ -55,7 +55,7 @@ export function HelloHero({ onExplore, onHeartEasterEgg }: HelloHeroProps) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-[#D6B887]/50 bg-[#FFFAF7]/85 px-4 py-1.5 text-xs font-medium tracking-[0.14em] text-[#793D58] uppercase shadow-xs"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D6B887]/50 bg-[#FFFAF7]/85 px-4 py-1.5 text-xs font-medium tracking-[0.14em] text-[#793D58] uppercase shadow-sm"
           >
             <Sparkles className="h-3.5 w-3.5 text-[#D6B887]" />
             <span>{greeting}</span>
@@ -127,7 +127,7 @@ export function HelloHero({ onExplore, onHeartEasterEgg }: HelloHeroProps) {
           initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-lg"
+          className="relative mx-auto w-full max-w-[340px] sm:max-w-md lg:col-span-6 lg:max-w-lg"
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >

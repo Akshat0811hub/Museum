@@ -71,7 +71,7 @@ export function SecretEnvelope() {
                   </svg>
 
                   {/* Gold & Berry Wax Seal */}
-                  <div className="absolute top-1/2 left-1/2 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F5E1B9] bg-gradient-to-br from-[#793D58] via-[#9D5675] to-[#C97D98] text-[#FFFAF7] shadow-[0_10px_24px_rgba(121,61,88,0.48)] transition-transform duration-300 group-hover:scale-110">
+                  <div className="absolute top-1/2 left-1/2 flex h-[72px] w-[72px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#F5E1B9] bg-gradient-to-br from-[#793D58] via-[#9D5675] to-[#C97D98] text-[#FFFAF7] shadow-[0_10px_24px_rgba(121,61,88,0.48)] transition-transform duration-300 group-hover:scale-110">
                     <span className="text-2xl">♡</span>
                   </div>
 

@@ -223,7 +223,7 @@ export function HappyPlace({ onOpenArcade }: HappyPlaceProps) {
                   >
                     <span
                       style={{ backgroundColor: f.color }}
-                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#793D58]/30 shadow-xs"
+                      className="flex h-8 w-8 items-center justify-center rounded-full border border-[#793D58]/30 shadow-sm"
                     >
                       <span className="h-2.5 w-2.5 rounded-full bg-[#FFF1E3]" />
                     </span>

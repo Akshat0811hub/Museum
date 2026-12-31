@@ -402,7 +402,7 @@ export function BouquetBuilder() {
           </div>
 
           {/* Bouquet Stage */}
-          <div className="relative mt-3 flex h-[340px] w-full max-w-[330px] items-center justify-center sm:h-[370px]">
+          <div className="relative mt-3 flex h-[300px] w-full max-w-[330px] items-center justify-center sm:h-[365px]">
             {/* Back paper cone */}
             <svg
               viewBox="0 0 280 340"
@@ -437,7 +437,7 @@ export function BouquetBuilder() {
                       transition={{ type: 'spring', stiffness: 210, damping: 18 }}
                       className="absolute top-[52px] left-1/2 -ml-10 origin-bottom"
                     >
-                      <FlowerStemSvg type={stem.type} className="h-36 w-20 drop-shadow-xs" />
+                      <FlowerStemSvg type={stem.type} className="h-36 w-20 drop-shadow-sm" />
                     </motion.div>
                   );
                 })}
@@ -509,7 +509,7 @@ export function BouquetBuilder() {
 
           {/* Card Note preview */}
           {note.trim() && (
-            <div className="mt-2 w-full rounded-xl border border-[#D6B887]/45 bg-[#FFFAF7] px-4 py-2.5 text-center shadow-xs">
+            <div className="mt-2 w-full rounded-xl border border-[#D6B887]/45 bg-[#FFFAF7] px-4 py-2.5 text-center shadow-sm">
               <p className="text-handwritten text-xl text-[#793D58]">{note}</p>
             </div>
           )}
@@ -548,13 +548,13 @@ export function BouquetBuilder() {
             <h3 className="text-xs font-semibold tracking-[0.18em] text-[#793D58] uppercase">
               1. Pick Your Flowers
             </h3>
-            <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+            <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {FLOWER_CATALOG.map((flower) => {
                 const count = countOf(flower.id);
                 return (
                   <div
                     key={flower.id}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#D6B887]/35 bg-[#FFFAF7] p-2.5 shadow-2xs"
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-[#D6B887]/35 bg-[#FFFAF7] p-2.5 shadow-sm"
                   >
                     <div className="flex min-w-0 items-center gap-2">
                       <FlowerStemSvg type={flower.id} className="h-11 w-7 shrink-0" />

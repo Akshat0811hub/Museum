@@ -133,7 +133,7 @@ export function PrettyGallery() {
       </div>
 
       {/* Curated Magazine + Polaroid + Film Masonry — 100% uncropped natural proportions */}
-      <div className="columns-1 gap-6 space-y-6 px-1.5 py-2 sm:columns-2 lg:columns-3">
+      <div className="mx-auto max-w-[380px] columns-1 gap-6 space-y-6 px-1 py-2 sm:max-w-none sm:columns-2 lg:columns-3">
         {photos.map((photo, index) => {
           const style = getCardStyle(photo);
           const rotation =
@@ -161,7 +161,7 @@ export function PrettyGallery() {
               {style === 'scrapbook' && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-xs bg-[#F3B6CB]/65 backdrop-blur-xs"
+                  className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2 rounded bg-[#F3B6CB]/65 backdrop-blur-sm"
                 />
               )}
 
@@ -272,7 +272,7 @@ export function PrettyGallery() {
                 type="button"
                 onClick={() => stepPhoto(-1)}
                 aria-label="Previous photograph"
-                className="absolute left-1 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-xs hover:bg-black/55 sm:left-3"
+                className="absolute left-1 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm hover:bg-black/55 sm:left-3"
               >
                 <ChevronLeft className="h-6 w-6" />
               </button>
@@ -287,14 +287,14 @@ export function PrettyGallery() {
                 animate={{ opacity: 1, scale: zoom }}
                 transition={{ duration: 0.25 }}
                 onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 1.75))}
-                className="max-h-[74dvh] max-w-[90vw] w-auto h-auto rounded-2xl object-contain shadow-2xl"
+                className="max-h-[72vh] max-w-[90vw] w-auto h-auto rounded-2xl object-contain shadow-2xl"
               />
 
               <button
                 type="button"
                 onClick={() => stepPhoto(1)}
                 aria-label="Next photograph"
-                className="absolute right-1 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-xs hover:bg-black/55 sm:right-3"
+                className="absolute right-1 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/35 text-white backdrop-blur-sm hover:bg-black/55 sm:right-3"
               >
                 <ChevronRight className="h-6 w-6" />
               </button>

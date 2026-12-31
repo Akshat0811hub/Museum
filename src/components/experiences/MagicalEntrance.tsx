@@ -46,7 +46,7 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.03 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="dreamy-gradient paper-grain fixed inset-0 z-50 flex min-h-dvh flex-col items-center justify-between overflow-hidden px-5 py-6 sm:px-8 sm:py-8"
+      className="dreamy-gradient paper-grain min-h-screen-safe fixed inset-0 z-50 flex flex-col items-center justify-between overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-8 sm:py-8"
     >
       <AmbientPetals density="subtle" className="absolute inset-0" />
 
@@ -93,16 +93,16 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
       )}
 
       {/* Top bar with accessible skip intro */}
-      <div className="relative z-10 flex w-full max-w-5xl items-center justify-between">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D6B887]/45 bg-[#FFFAF7]/80 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#793D58]">
-          <Sparkles className="h-3.5 w-3.5 text-[#D6B887]" />
-          {personalization.websiteTitle}
+      <div className="relative z-10 flex w-full max-w-5xl items-center justify-between gap-2">
+        <span className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-[#D6B887]/45 bg-[#FFFAF7]/85 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#793D58] sm:px-3.5 sm:text-[11px] sm:tracking-[0.2em]">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D6B887]" />
+          <span className="truncate">{personalization.websiteTitle}</span>
         </span>
 
         <button
           type="button"
           onClick={onComplete}
-          className="inline-flex min-h-[44px] items-center gap-1 rounded-full px-4 py-2 text-xs font-medium text-[#793D58]/85 transition hover:bg-[#FBE4EC]/70 hover:text-[#49343D]"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-full px-3.5 py-2 text-xs font-medium text-[#793D58]/85 transition hover:bg-[#FBE4EC]/70 hover:text-[#49343D] sm:px-4"
         >
           Skip intro
           <ArrowRight className="h-3.5 w-3.5" />
@@ -110,8 +110,8 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
       </div>
 
       {/* Main centrepiece: 3D-style luxury gift box + copy */}
-      <div className="relative z-10 my-auto flex max-w-xl flex-col items-center text-center">
-        <div className="relative mb-7 flex h-56 w-56 items-center justify-center sm:mb-9 sm:h-64 sm:w-64">
+      <div className="relative z-10 my-auto flex max-w-xl flex-col items-center py-4 text-center">
+        <div className="relative mb-5 flex h-48 w-48 items-center justify-center sm:mb-9 sm:h-64 sm:w-64">
           {/* Soft ambient halo behind gift */}
           <div
             aria-hidden="true"
@@ -184,7 +184,7 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
                   className="absolute inset-y-0 left-1/2 w-7 -translate-x-1/2 bg-gradient-to-r from-[#C8A46C] via-[#F5E1B9] to-[#C8A46C] shadow-inner"
                 />
                 {/* Subtle monogram tag */}
-                <div className="absolute right-3 bottom-3 rounded-full bg-[#FFFAF7]/85 px-2 py-0.5 text-[9px] font-medium tracking-widest text-[#793D58] shadow-xs">
+                <div className="absolute right-3 bottom-3 rounded-full bg-[#FFFAF7]/85 px-2 py-0.5 text-[9px] font-medium tracking-widest text-[#793D58] shadow-sm">
                   FOR YOU ♡
                 </div>
               </div>

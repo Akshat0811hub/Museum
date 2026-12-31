@@ -41,7 +41,7 @@ function PopBalloonsGame() {
 
   return (
     <div className="space-y-5 text-center">
-      <div className="flex flex-wrap items-center justify-center gap-4 py-4 sm:gap-6">
+      <div className="grid grid-cols-3 justify-items-center gap-3 py-4 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-6">
         {balloons.map((b, idx) => {
           const isPopped = popped.includes(b.id);
           return (
@@ -371,7 +371,7 @@ function MakeAWishGame() {
         <button
           type="button"
           onClick={launchWish}
-          className="group relative z-10 flex min-h-[54px] items-center gap-2 rounded-full border border-[#FFF1E3]/45 bg-white/12 px-6 py-3 text-sm font-medium text-[#FFFAF7] backdrop-blur-xs transition hover:bg-white/22"
+          className="group relative z-10 flex min-h-[52px] items-center gap-2 rounded-full border border-[#FFF1E3]/45 bg-white/15 px-4 py-3 text-xs font-medium text-[#FFFAF7] backdrop-blur-sm transition hover:bg-white/25 sm:px-6 sm:text-sm"
         >
           <Sparkles className="h-4 w-4 text-[#D6B887] transition group-hover:rotate-12" />
           Tap the Shooting Star & Make a Wish
@@ -505,7 +505,7 @@ function MemoryMatchGame() {
                 className="preserve-3d relative h-full w-full"
               >
                 {/* Card Back */}
-                <div className="backface-hidden absolute inset-0 flex items-center justify-center rounded-2xl border border-[#D6B887]/65 bg-gradient-to-br from-[#FBE4EC] to-[#E8DDF8] text-[#793D58] shadow-xs">
+                <div className="backface-hidden absolute inset-0 flex items-center justify-center rounded-2xl border border-[#D6B887]/65 bg-gradient-to-br from-[#FBE4EC] to-[#E8DDF8] text-[#793D58] shadow-sm">
                   <span className="text-lg">✦</span>
                 </div>
                 {/* Card Front */}

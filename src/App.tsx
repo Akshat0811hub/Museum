@@ -89,7 +89,7 @@ export function App() {
   const activeGiftMeta = activeGift ? GIFTS.find((g) => g.id === activeGift) : null;
 
   return (
-    <div className="paper-grain relative min-h-dvh bg-[#FFFAF7] text-[#49343D]">
+    <div className="paper-grain relative min-h-screen-safe bg-[#FFFAF7] text-[#49343D]">
       <CustomCursor />
 
       {/* Experience 01 — The Magical Entrance */}

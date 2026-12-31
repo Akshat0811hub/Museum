@@ -151,7 +151,7 @@ export function SurpriseWonderland({
         </div>
 
         {/* 8 Mystery Gift Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:mt-10 sm:gap-5 lg:grid-cols-4">
           {GIFTS.map((gift, index) => {
             const isDiscovered = discovered.includes(gift.id);
             const isLocked = Boolean(gift.isFinal && !isSecretUnlocked);
@@ -178,7 +178,7 @@ export function SurpriseWonderland({
                     onOpenGift(gift.id);
                   }}
                   aria-disabled={isLocked}
-                  className={`group relative flex h-full min-h-[210px] w-full flex-col justify-between overflow-hidden rounded-[24px] border bg-gradient-to-br p-5 text-left transition shadow-[0_10px_30px_-18px_rgba(121,61,88,0.22)] hover:shadow-[0_20px_38px_-16px_rgba(121,61,88,0.3)] ${gift.tint} ${gift.borderTint} ${
+                  className={`group relative flex h-full min-h-[186px] w-full flex-col justify-between overflow-hidden rounded-[22px] border bg-gradient-to-br p-3.5 text-left transition shadow-[0_10px_30px_-18px_rgba(121,61,88,0.22)] hover:shadow-[0_20px_38px_-16px_rgba(121,61,88,0.3)] sm:min-h-[210px] sm:rounded-[24px] sm:p-5 ${gift.tint} ${gift.borderTint} ${
                     isLocked ? 'opacity-85' : 'cursor-pointer'
                   }`}
                 >

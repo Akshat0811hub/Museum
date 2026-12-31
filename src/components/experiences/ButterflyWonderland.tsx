@@ -7,11 +7,11 @@ import { BloomingKeepsakeFlower, ButterflySvg } from '../common/FloralIllustrati
 import { soundEngine } from '../../utils/soundEngine';
 
 const BUTTERFLY_SPOTS = [
-  { top: '18%', left: '14%', dx: [0, 22, -10, 0], dy: [0, -14, 10, 0], dur: 8.5 },
-  { top: '24%', left: '68%', dx: [0, -24, 12, 0], dy: [0, 14, -12, 0], dur: 9.2 },
-  { top: '52%', left: '42%', dx: [0, 18, -18, 0], dy: [0, -16, 8, 0], dur: 7.8 },
-  { top: '62%', left: '16%', dx: [0, 20, -8, 0], dy: [0, -10, 14, 0], dur: 9.8 },
-  { top: '58%', left: '72%', dx: [0, -18, 14, 0], dy: [0, -14, 10, 0], dur: 8.8 },
+  { top: '16%', left: '12%', dx: [0, 16, -8, 0], dy: [0, -12, 8, 0], dur: 8.5 },
+  { top: '22%', left: '66%', dx: [0, -18, 10, 0], dy: [0, 12, -10, 0], dur: 9.2 },
+  { top: '50%', left: '40%', dx: [0, 14, -14, 0], dy: [0, -14, 8, 0], dur: 7.8 },
+  { top: '62%', left: '14%', dx: [0, 16, -6, 0], dy: [0, -10, 12, 0], dur: 9.8 },
+  { top: '58%', left: '68%', dx: [0, -14, 10, 0], dy: [0, -12, 8, 0], dur: 8.8 },
 ];
 
 export function ButterflyWonderland() {
@@ -108,7 +108,7 @@ export function ButterflyWonderland() {
                 className="h-12 w-12 drop-shadow-sm sm:h-14 sm:w-14"
               />
               {isFound && (
-                <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#793D58] text-[#FFFAF7] shadow-xs">
+                <span className="absolute right-1 bottom-1 flex h-5 w-5 items-center justify-center rounded-full bg-[#793D58] text-[#FFFAF7] shadow-sm">
                   <Check className="h-3 w-3" />
                 </span>
               )}

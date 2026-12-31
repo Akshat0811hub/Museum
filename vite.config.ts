@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   build: {
-    target: 'es2020',
+    target: 'es2019',
+    cssTarget: 'safari13',
     cssCodeSplit: true,
     rollupOptions: {
       output: {

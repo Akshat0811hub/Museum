@@ -44,7 +44,7 @@ export function AudioControl() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="glass-petal mb-2.5 w-64 rounded-2xl p-4 text-[#49343D]"
+            className="glass-petal mb-2.5 w-64 max-w-[calc(100vw-24px)] rounded-2xl p-4 text-[#49343D]"
             role="region"
             aria-label="Music and sound settings"
           >
