@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="900" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8DDF8"/>
+      <stop offset="55%" stop-color="#FFFAF7"/>
+      <stop offset="100%" stop-color="#FBE4EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg3)"/>
+  <rect x="48" y="48" width="804" height="1104" rx="20" stroke="#C97D98" stroke-width="1.5" stroke-opacity="0.5"/>
+  <circle cx="450" cy="460" r="170" fill="#FFFAF7" fill-opacity="0.6" stroke="#D6B887" stroke-width="2"/>
+  <!-- Butterfly silhouette -->
+  <g transform="translate(450 460)">
+    <path d="M-4 -10 C-65 -95 -135 -40 -95 25 C-62 72 -18 35 -4 10Z" fill="#E8DDF8" stroke="#793D58" stroke-width="2"/>
+    <path d="M4 -10 C65 -95 135 -40 95 25 C62 72 18 35 4 10Z" fill="#F3B6CB" stroke="#793D58" stroke-width="2"/>
+    <path d="M-4 12 C-58 32 -78 96 -28 96 C-8 96 -2 50 -4 12Z" fill="#FBE4EC" stroke="#793D58" stroke-width="1.8"/>
+    <path d="M4 12 C58 32 78 96 28 96 C8 96 2 50 4 12Z" fill="#FFF1E3" stroke="#793D58" stroke-width="1.8"/>
+    <rect x="-3" y="-34" width="6" height="82" rx="3" fill="#49343D"/>
+  </g>
+  <text x="450" y="740" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="6" fill="#793D58">ARCHIVE · PLATE 03</text>
+  <text x="450" y="805" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="42" fill="#49343D">Her Own Gallery</text>
+  <text x="450" y="875" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#49343D" fill-opacity="0.65">Swap with her photograph · photo-3.webp</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" fill="none">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="900" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBE4EC"/>
+      <stop offset="55%" stop-color="#E8DDF8"/>
+      <stop offset="100%" stop-color="#FFFAF7"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg5)"/>
+  <rect x="44" y="44" width="812" height="812" rx="16" stroke="#C97D98" stroke-width="1.5" stroke-opacity="0.5"/>
+  <!-- Pressed lavender sprig -->
+  <g transform="translate(450 375)">
+    <path d="M0 120 Q-12 20 8 -110" stroke="#793D58" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="-22" cy="-70" rx="16" ry="9" transform="rotate(-35 -22 -70)" fill="#C97D98" fill-opacity="0.75"/>
+    <ellipse cx="26" cy="-58" rx="16" ry="9" transform="rotate(35 26 -58)" fill="#C97D98" fill-opacity="0.75"/>
+    <ellipse cx="-26" cy="-22" rx="18" ry="10" transform="rotate(-35 -26 -22)" fill="#F3B6CB"/>
+    <ellipse cx="26" cy="-8" rx="18" ry="10" transform="rotate(35 26 -8)" fill="#F3B6CB"/>
+    <ellipse cx="-22" cy="28" rx="18" ry="10" transform="rotate(-30 -22 28)" fill="#D6B887" fill-opacity="0.8"/>
+    <ellipse cx="24" cy="40" rx="18" ry="10" transform="rotate(30 24 40)" fill="#D6B887" fill-opacity="0.8"/>
+  </g>
+  <text x="450" y="590" text-anchor="middle" font-family="Georgia, serif" font-size="21" letter-spacing="6" fill="#793D58">SCRAPBOOK · NO. 05</text>
+  <text x="450" y="650" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#49343D">Pretty Looks Good On You</text>
+  <text x="450" y="715" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#49343D" fill-opacity="0.65">Swap with her photograph · photo-5.webp</text>
+</svg>

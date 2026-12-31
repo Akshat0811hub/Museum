@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1125" fill="none">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="900" y2="1125" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF1E3"/>
+      <stop offset="60%" stop-color="#FFFAF7"/>
+      <stop offset="100%" stop-color="#FBE4EC"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1125" fill="url(#bg4)"/>
+  <rect x="42" y="42" width="816" height="1041" stroke="#D6B887" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- Sun & crescent minimal editorial illustration -->
+  <circle cx="450" cy="435" r="118" fill="#FFF1E3" stroke="#D6B887" stroke-width="2.5"/>
+  <circle cx="450" cy="435" r="76" fill="#FBE4EC" fill-opacity="0.8"/>
+  <path d="M450 280V305M450 565V590M295 435H320M580 435H605M342 327L360 345M540 525L558 543M558 327L540 345M360 525L342 543" stroke="#D6B887" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="450" y="695" text-anchor="middle" font-family="Georgia, serif" font-size="22" letter-spacing="6" fill="#793D58">35MM · FRAME 04A</text>
+  <text x="450" y="758" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="40" fill="#49343D">Extraordinary Moment</text>
+  <text x="450" y="825" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#49343D" fill-opacity="0.65">Swap with her photograph · photo-4.webp</text>
+</svg>

@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pearl: #FFFAF7;
+  --color-blush: #FBE4EC;
+  --color-rose: #F3B6CB;
+  --color-dusty: #C97D98;
+  --color-berry: #793D58;
+  --color-lavender: #E8DDF8;
+  --color-champagne: #D6B887;
+  --color-cream: #FFF1E3;
+  --color-cocoa: #49343D;
+
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', cursive;
+}
+
+:root {
+  --color-pearl: #FFFAF7;
+  --color-blush: #FBE4EC;
+  --color-rose: #F3B6CB;
+  --color-dusty: #C97D98;
+  --color-berry: #793D58;
+  --color-lavender: #E8DDF8;
+  --color-champagne: #D6B887;
+  --color-cream: #FFF1E3;
+  --color-cocoa: #49343D;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background-color: var(--color-pearl);
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: rgba(201, 125, 152, 0.18);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background-color: var(--color-pearl);
+  color: var(--color-cocoa);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Editorial responsive type helpers */
+.heading-hero {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-family: var(--font-editorial);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.heading-card {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.text-handwritten {
+  font-family: var(--font-hand);
+}
+
+/* Subtle archival paper grain texture */
+.paper-grain {
+  background-image: radial-gradient(rgba(73, 52, 61, 0.03) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.stationery-surface {
+  background: linear-gradient(155deg, rgba(255, 250, 247, 0.96), rgba(255, 241, 227, 0.88));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 12px 36px -16px rgba(121, 61, 88, 0.16),
+    0 2px 8px -2px rgba(73, 52, 61, 0.06);
+  border: 1px solid rgba(214, 184, 135, 0.35);
+}
+
+.glass-petal {
+  background: rgba(255, 250, 247, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(214, 184, 135, 0.3);
+  box-shadow: 0 10px 30px -15px rgba(121, 61, 88, 0.14);
+}
+
+/* Dreamy atmospheric background */
+.dreamy-gradient {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(251, 228, 236, 0.85) 0%, transparent 48%),
+    radial-gradient(circle at 85% 22%, rgba(232, 221, 248, 0.75) 0%, transparent 50%),
+    radial-gradient(circle at 52% 85%, rgba(255, 241, 227, 0.9) 0%, transparent 55%),
+    #FFFAF7;
+}
+
+/* Luxury ribbon button shimmer */
+.ribbon-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.ribbon-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 48%,
+    transparent 76%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ribbon-btn:hover::after,
+.ribbon-btn:focus-visible::after {
+  transform: translateX(120%);
+}
+
+.ribbon-btn:active {
+  transform: scale(0.975);
+}
+
+/* Accessible visible focus rings */
+:focus-visible {
+  outline: 2px solid #793D58;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Subtle keyframes for lightweight CSS animations */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(1.2deg); }
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% { opacity: 0.75; }
+  88% { opacity: 0.65; }
+  100% {
+    transform: translate3d(42px, 108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.18); }
+}
+
+@keyframes wing-flutter {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.42); }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle-twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-wing {
+  transform-origin: center;
+  animation: wing-flutter 0.38s ease-in-out infinite;
+}
+
+/* 3D flip utility for memory cards and envelopes */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-sparkle,
+  .animate-wing {
+    animation: none !important;
+  }
+  .ribbon-btn::after {
+    display: none;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFAF7;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 125, 152, 0.38);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(121, 61, 88, 0.55);
+}
