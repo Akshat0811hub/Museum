@@ -7,6 +7,7 @@ import { soundEngine } from '../../utils/soundEngine';
 interface ComeBackWheneverProps {
   onExploreAgain: () => void;
   onPickFlower: () => void;
+  onReplayEntrance?: () => void;
 }
 
 function getDailyComplimentIndex(total: number): { index: number; dateLabel: string } {
@@ -24,7 +25,11 @@ function getDailyComplimentIndex(total: number): { index: number; dateLabel: str
   return { index: hash % total, dateLabel };
 }
 
-export function ComeBackWhenever({ onExploreAgain, onPickFlower }: ComeBackWheneverProps) {
+export function ComeBackWhenever({
+  onExploreAgain,
+  onPickFlower,
+  onReplayEntrance,
+}: ComeBackWheneverProps) {
   const [showDaily, setShowDaily] = useState(false);
 
   const daily = useMemo(() => {
@@ -127,9 +132,23 @@ export function ComeBackWhenever({ onExploreAgain, onPickFlower }: ComeBackWhene
             )}
           </AnimatePresence>
 
-          <p className="mt-10 text-xs tracking-[0.18em] text-[#793D58]/60 uppercase">
-            Crafted for {personalization.herName} · From {personalization.yourName}
-          </p>
+          <div className="mt-10 flex flex-col items-center gap-2">
+            {onReplayEntrance && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundEngine.playSfx('chime');
+                  onReplayEntrance();
+                }}
+                className="min-h-[40px] rounded-full px-4 py-1.5 text-xs font-medium text-[#793D58] underline-offset-4 hover:underline"
+              >
+                Unwrap the opening gift again 🎀
+              </button>
+            )}
+            <p className="text-xs tracking-[0.18em] text-[#793D58]/60 uppercase">
+              Crafted for {personalization.herName} · From {personalization.yourName}
+            </p>
+          </div>
         </div>
       </div>
     </section>

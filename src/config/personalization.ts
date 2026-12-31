@@ -154,14 +154,14 @@ export const personalization: PersonalizationConfig = {
   },
 
   // =========================================================================
-  // REPLACE THESE PLACEHOLDER IMAGES WITH HER PHOTOGRAPHS IN /public/assets/photos/
-  // Recommended: optimised .webp or .avif files (e.g. photo-1.webp ... photo-6.webp)
+  // HER PHOTOGRAPHS IN /public/assets/photos/
+  // Recommended: optimised .webp, .avif, or lightweight .jpeg files
   // =========================================================================
   photos: [
     {
       id: 'photo-1',
-      src: '/assets/photos/photo-1.svg',
-      alt: 'Featured editorial portrait placeholder — replace with her favourite photo',
+      src: '/assets/photos/photo-1.jpeg',
+      alt: 'Cover portrait photograph',
       caption: 'Main character energy.',
       subcaption: 'Frame 01 · Cover Portrait',
       style: 'editorial',
@@ -171,18 +171,18 @@ export const personalization: PersonalizationConfig = {
     },
     {
       id: 'photo-2',
-      src: '/assets/photos/photo-2.svg',
-      alt: 'Editorial Polaroid placeholder — replace with her photograph',
+      src: '/assets/photos/photo-2.jpeg',
+      alt: 'Editorial Polaroid photograph',
       caption: 'Effortlessly pretty.',
       subcaption: 'Polaroid No. 02',
       style: 'polaroid',
-      aspect: 'square',
+      aspect: 'portrait',
       rotation: -2.2,
     },
     {
       id: 'photo-3',
-      src: '/assets/photos/photo-3.svg',
-      alt: 'Gallery frame placeholder — replace with her photograph',
+      src: '/assets/photos/photo-3.jpeg',
+      alt: 'Curated gallery photograph',
       caption: 'Some pictures deserve their own gallery.',
       subcaption: 'Plate 03 · Archive',
       style: 'editorial',
@@ -191,8 +191,8 @@ export const personalization: PersonalizationConfig = {
     },
     {
       id: 'photo-4',
-      src: '/assets/photos/photo-4.svg',
-      alt: '35mm film frame placeholder — replace with her photograph',
+      src: '/assets/photos/photo-4.jpeg',
+      alt: '35mm film styled photograph',
       caption: 'An ordinary moment, an extraordinary picture.',
       subcaption: '35mm · Roll 04A',
       style: 'film',
@@ -201,23 +201,13 @@ export const personalization: PersonalizationConfig = {
     },
     {
       id: 'photo-5',
-      src: '/assets/photos/photo-5.svg',
-      alt: 'Scrapbook print placeholder — replace with her photograph',
+      src: '/assets/photos/photo-5.jpeg',
+      alt: 'Scrapbook framed photograph',
       caption: 'Pretty looks good on you.',
       subcaption: 'Scrapbook · No. 05',
       style: 'scrapbook',
-      aspect: 'square',
-      rotation: -1.6,
-    },
-    {
-      id: 'photo-6',
-      src: '/assets/photos/photo-6.svg',
-      alt: 'Editorial portrait placeholder — replace with her photograph',
-      caption: 'The kind of glow that makes the whole frame softer.',
-      subcaption: 'Finale · Plate 06',
-      style: 'polaroid',
       aspect: 'portrait',
-      rotation: 1.8,
+      rotation: -1.6,
     },
   ],
 

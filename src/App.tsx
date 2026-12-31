@@ -114,8 +114,9 @@ export function App() {
         )}
       </AnimatePresence>
 
-      {/* Main Experience Shell */}
-      <div className={!entered ? 'pointer-events-none opacity-0' : 'opacity-100 transition-opacity duration-500'}>
+      {/* Main Experience Shell — mounted cleanly after unwrapping */}
+      {entered && (
+      <div className="opacity-100 transition-opacity duration-500">
         {/* Skip link for keyboard accessibility */}
         <a
           href="#wonderland"
@@ -128,22 +129,22 @@ export function App() {
         <header className="fixed top-0 right-0 left-0 z-30 px-3 pt-3 sm:px-6 sm:pt-4">
           <nav
             aria-label="Primary navigation"
-            className="glass-petal mx-auto flex max-w-5xl items-center justify-between gap-2 rounded-full px-4 py-2 sm:px-6"
+            className="glass-petal mx-auto flex max-w-5xl items-center justify-between gap-2 overflow-hidden rounded-full px-3.5 py-1.5 sm:px-6 sm:py-2"
           >
             <button
               type="button"
               onClick={() => scrollToSection('welcome')}
-              className="flex min-h-[40px] items-center gap-1.5 text-left font-editorial text-lg font-semibold text-[#49343D] sm:text-xl"
+              className="flex min-h-[40px] min-w-0 flex-1 items-center gap-1.5 text-left font-editorial text-base font-semibold text-[#49343D] sm:flex-initial sm:text-xl"
             >
-              <Sparkles className="h-4 w-4 text-[#D6B887]" />
+              <Sparkles className="h-4 w-4 shrink-0 text-[#D6B887]" />
               <span className="truncate">{personalization.websiteTitle}</span>
             </button>
 
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex shrink-0 items-center gap-1 sm:gap-2">
               <button
                 type="button"
                 onClick={() => scrollToSection('wonderland')}
-                className="min-h-[40px] rounded-full px-3 py-1.5 text-xs font-medium text-[#49343D]/85 transition hover:bg-[#FBE4EC]/70 hover:text-[#793D58]"
+                className="hidden min-h-[40px] items-center rounded-full px-3 py-1.5 text-xs font-medium text-[#49343D]/85 transition hover:bg-[#FBE4EC]/70 hover:text-[#793D58] sm:inline-flex"
               >
                 Surprises
               </button>
@@ -151,14 +152,19 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => scrollToSection('little-games')}
-                  className="hidden min-h-[40px] rounded-full px-3 py-1.5 text-xs font-medium text-[#49343D]/85 transition hover:bg-[#FBE4EC]/70 hover:text-[#793D58] sm:inline-flex sm:items-center"
+                  className="hidden min-h-[40px] rounded-full px-3 py-1.5 text-xs font-medium text-[#49343D]/85 transition hover:bg-[#FBE4EC]/70 hover:text-[#793D58] md:inline-flex md:items-center"
                 >
                   Mini-Games
                 </button>
               )}
-              <span className="rounded-full border border-[#D6B887]/50 bg-[#FFF1E3] px-3 py-1 text-[11px] font-semibold text-[#793D58]">
+              <button
+                type="button"
+                onClick={() => scrollToSection('wonderland')}
+                aria-label={`${discovered.length} of 8 surprises discovered`}
+                className="inline-flex min-h-[36px] shrink-0 items-center rounded-full border border-[#D6B887]/55 bg-[#FFF1E3] px-3 py-1 text-[11px] font-semibold text-[#793D58] transition hover:bg-[#FBE4EC]/80"
+              >
                 {discovered.length}/8
-              </span>
+              </button>
             </div>
           </nav>
         </header>
@@ -190,6 +196,14 @@ export function App() {
             <ComeBackWhenever
               onExploreAgain={() => scrollToSection('wonderland')}
               onPickFlower={() => handleOpenGift('bouquet')}
+              onReplayEntrance={
+                personalization.featureVisibility.magicalEntrance
+                  ? () => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                      setEntered(false);
+                    }
+                  : undefined
+              }
             />
           )}
         </main>
@@ -227,6 +241,7 @@ export function App() {
         <FlowerMascot discoveredCount={discovered.length} />
         <AudioControl />
       </div>
+      )}
     </div>
   );
 }

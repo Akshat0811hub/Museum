@@ -188,7 +188,7 @@ export function PrettyGallery() {
                   alt={photo.alt}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="aspect-[3/4] w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <span className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFAF7]/90 text-[#793D58] opacity-90 shadow-sm transition group-hover:scale-110">
                   <Maximize2 className="h-4 w-4" />

@@ -1,13 +1,13 @@
-import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { RotateCcw, Sparkles } from 'lucide-react';
 import { personalization } from '../../config/personalization';
+import { useLocalStorage } from '../../hooks/useLocalStorage';
 import { AmbientPetals } from '../common/AmbientPetals';
 import { BloomingKeepsakeFlower, ButterflySvg } from '../common/FloralIllustrations';
 import { soundEngine } from '../../utils/soundEngine';
 
 export function SecretEnvelope() {
-  const [opened, setOpened] = useState(false);
+  const [opened, setOpened] = useLocalStorage<boolean>('alsfy_secret_opened_v1', false);
 
   const handleOpen = () => {
     if (opened) return;
@@ -49,7 +49,7 @@ export function SecretEnvelope() {
                 onClick={handleOpen}
                 whileHover={{ y: -5, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                aria-label="Open The Secret Envelope"
+                aria-label="Break wax seal on the secret envelope"
                 className="group relative w-full max-w-[360px] cursor-pointer focus-visible:outline-none"
               >
                 <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[22px] border-2 border-[#D6B887]/80 bg-gradient-to-br from-[#FFFAF7] via-[#FFF1E3] to-[#FBE4EC] shadow-[0_24px_54px_-16px_rgba(121,61,88,0.34)]">
@@ -107,9 +107,9 @@ export function SecretEnvelope() {
                 {personalization.finalLetter.paragraphs.map((paragraph, idx) => (
                   <motion.p
                     key={idx}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.12 + idx * 0.14, duration: 0.5 }}
+                    transition={{ delay: 0.06 + idx * 0.07, duration: 0.4 }}
                     className="font-editorial text-xl leading-relaxed text-[#49343D] sm:text-[23px]"
                   >
                     {paragraph}
@@ -117,18 +117,18 @@ export function SecretEnvelope() {
                 ))}
 
                 <motion.p
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 1.15, duration: 0.55 }}
+                  transition={{ delay: 0.58, duration: 0.45 }}
                   className="text-handwritten pt-2 text-3xl text-[#C97D98] sm:text-4xl"
                 >
                   {personalization.finalLetter.closingLine}
                 </motion.p>
 
                 <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.45, duration: 0.6 }}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.72, duration: 0.45 }}
                   className="mt-6 border-t border-[#D6B887]/35 pt-6 text-center"
                 >
                   <p className="text-xs font-medium tracking-[0.2em] text-[#793D58]/80 uppercase">
@@ -140,8 +140,20 @@ export function SecretEnvelope() {
 
                   {/* Final flower-blooming animation */}
                   <div className="mt-4 flex justify-center">
-                    <BloomingKeepsakeFlower className="h-40 w-40" />
+                    <BloomingKeepsakeFlower className="h-36 w-36" />
                   </div>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundEngine.playSfx('chime');
+                      setOpened(false);
+                    }}
+                    className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#D6B887]/50 bg-[#FFFAF7] px-4 py-2 text-xs font-medium text-[#793D58] transition hover:bg-[#FBE4EC]/65"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" />
+                    Seal &amp; Replay
+                  </button>
                 </motion.div>
               </div>
             </motion.article>
