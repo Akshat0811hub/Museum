@@ -155,16 +155,16 @@ export function HelloHero({ onExplore, onHeartEasterEgg }: HelloHeroProps) {
             style={{ transformStyle: 'preserve-3d' }}
             className="stationery-surface relative rounded-[30px] p-3.5 sm:p-5"
           >
-            {/* Inner champagne border frame — untouched image rendering */}
-            <div className="relative overflow-hidden rounded-[22px] border border-[#D6B887]/40 bg-[#FFF1E3]">
+            {/* Inner champagne museum matte — zero cropping, exact natural proportions */}
+            <div className="relative overflow-hidden rounded-[22px] border border-[#D6B887]/40 bg-[#FFF1E3]/70">
               <img
                 src={heroPhoto.src}
                 alt={heroPhoto.alt}
-                width={960}
-                height={1280}
+                width={heroPhoto.width}
+                height={heroPhoto.height}
                 loading="eager"
                 decoding="async"
-                className="aspect-[3/4] w-full object-cover object-[50%_20%]"
+                className="block h-auto max-h-[580px] w-full object-contain"
               />
             </div>
 

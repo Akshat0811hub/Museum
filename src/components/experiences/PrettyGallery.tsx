@@ -132,8 +132,8 @@ export function PrettyGallery() {
         </div>
       </div>
 
-      {/* Curated Magazine + Polaroid + Film Grid */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Curated Magazine + Polaroid + Film Masonry — 100% uncropped natural proportions */}
+      <div className="columns-1 gap-6 space-y-6 px-1.5 py-2 sm:columns-2 lg:columns-3">
         {photos.map((photo, index) => {
           const style = getCardStyle(photo);
           const rotation =
@@ -145,15 +145,15 @@ export function PrettyGallery() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
-              whileHover={{ y: -5, rotate: 0 }}
+              whileHover={{ y: -4, rotate: 0 }}
               style={{ rotate: `${rotation}deg` }}
-              className={`group relative transition-transform ${
+              className={`group relative break-inside-avoid transition-transform ${
                 style === 'film'
                   ? 'rounded-xl bg-[#49343D] p-3 text-[#FFF1E3] shadow-lg'
                   : style === 'polaroid'
-                    ? 'rounded-md border border-[#E5D7CE] bg-[#FFFAF7] p-3 pb-6 shadow-[0_14px_30px_-14px_rgba(73,52,61,0.28)]'
+                    ? 'rounded-md border border-[#E5D7CE] bg-[#FFFAF7] p-3 pb-5 shadow-[0_14px_30px_-14px_rgba(73,52,61,0.28)]'
                     : style === 'scrapbook'
-                      ? 'rounded-2xl border border-[#D6B887]/55 bg-[#FFF1E3]/80 p-3.5 shadow-md'
+                      ? 'rounded-2xl border border-[#D6B887]/55 bg-[#FFF1E3]/85 p-3.5 shadow-md'
                       : 'stationery-surface rounded-[24px] p-3.5'
               }`}
             >
@@ -161,7 +161,7 @@ export function PrettyGallery() {
               {style === 'scrapbook' && (
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-xs bg-[#F3B6CB]/65 backdrop-blur-xs"
+                  className="pointer-events-none absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2 rounded-xs bg-[#F3B6CB]/65 backdrop-blur-xs"
                 />
               )}
 
@@ -181,14 +181,16 @@ export function PrettyGallery() {
                 type="button"
                 onClick={() => openLightbox(index)}
                 aria-label={`View full screen: ${photo.caption}`}
-                className="relative block w-full overflow-hidden rounded-lg focus-visible:outline-none"
+                className="relative block w-full overflow-hidden rounded-lg bg-[#FFF1E3]/40 focus-visible:outline-none"
               >
                 <img
                   src={photo.src}
                   alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[3/4] w-full object-cover object-[50%_20%] transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
                 />
                 <span className="absolute right-2.5 bottom-2.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFFAF7]/90 text-[#793D58] opacity-90 shadow-sm transition group-hover:scale-110">
                   <Maximize2 className="h-4 w-4" />
@@ -197,14 +199,14 @@ export function PrettyGallery() {
 
               <figcaption className="mt-3 px-1">
                 <p
-                  className={`text-handwritten text-2xl leading-snug ${
+                  className={`text-handwritten text-[22px] leading-snug ${
                     style === 'film' ? 'text-[#FBE4EC]' : 'text-[#793D58]'
                   }`}
                 >
                   {photo.caption}
                 </p>
                 <p
-                  className={`mt-0.5 text-[10px] tracking-[0.18em] uppercase ${
+                  className={`mt-1 text-[10px] tracking-[0.18em] uppercase ${
                     style === 'film' ? 'text-[#D6B887]/80' : 'text-[#49343D]/55'
                   }`}
                 >
@@ -279,11 +281,13 @@ export function PrettyGallery() {
                 key={activePhoto.id}
                 src={activePhoto.src}
                 alt={activePhoto.alt}
+                width={activePhoto.width}
+                height={activePhoto.height}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: zoom }}
                 transition={{ duration: 0.25 }}
                 onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 1.75))}
-                className="max-h-[70dvh] max-w-full rounded-2xl object-contain shadow-2xl"
+                className="max-h-[74dvh] max-w-[90vw] w-auto h-auto rounded-2xl object-contain shadow-2xl"
               />
 
               <button

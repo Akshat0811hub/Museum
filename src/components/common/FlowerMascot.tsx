@@ -4,10 +4,10 @@ import { personalization } from '../../config/personalization';
 import { soundEngine } from '../../utils/soundEngine';
 
 const MASCOT_WHISPERS = [
-  'Psst — you look lovely today ♡',
+  `Psst, ${personalization.herName} — you look lovely today ♡`,
   'Tap me one more time for a tiny secret...',
-  'Secret unlocked! You officially have the prettiest energy in the room ✨',
-  'I am your tiny flower cheerleader 🌸',
+  `Secret unlocked! ${personalization.herName} officially holds the prettiest energy in the room ✨`,
+  'I am your pocket-sized flower cheerleader 🌸',
   'Take your time exploring every little surprise!',
 ];
 

@@ -60,11 +60,11 @@ const MOODS: MoodOption[] = [
 ];
 
 const SMILE_QUIPS = [
-  'Official notice: your smile is far too good to keep hidden.',
-  'Here is a tiny flower mascot waving wildly just for you 🌸',
-  'Plot twist: you are still effortlessly adorable.',
-  'Sending one pocket-sized ray of sunshine directly to your screen.',
-  'Reminder: you look lovely even on completely ordinary days.',
+  'Official notice: your smile is far too disarming to keep hidden today.',
+  'Here is a tiny flower companion waving wildly just to make you grin 🌸',
+  'Small spoiler: you are still effortlessly adorable, even on slow days.',
+  'Delivering one pocket-sized ray of golden hour straight to your screen.',
+  'Quiet truth: you have the kind of charm that makes ordinary days feel softer.',
 ];
 
 interface HappyPlaceProps {
