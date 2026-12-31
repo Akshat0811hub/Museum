@@ -229,60 +229,36 @@ export function BloomingKeepsakeFlower({
   className?: string;
 }) {
   return (
-    <svg viewBox="0 0 180 180" className={className} fill="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="bloomGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FFF1E3" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#FBE4EC" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <circle cx="90" cy="90" r="82" fill="url(#bloomGlow)" />
-      <g transform="translate(90 90)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => (
-          <motion.ellipse
-            key={`outer-${deg}`}
-            cx="0"
-            cy="-38"
-            rx="18"
-            ry="34"
-            transform={`rotate(${deg})`}
-            fill={idx % 2 === 0 ? '#F3B6CB' : '#E8DDF8'}
-            fillOpacity="0.82"
-            stroke="#C97D98"
-            strokeWidth="1"
-            initial={animateBloom ? { scale: 0.2, opacity: 0 } : false}
-            animate={{ scale: 1, opacity: 0.9 }}
-            transition={{ duration: 0.9, delay: 0.1 + idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-          />
-        ))}
-        {[22.5, 67.5, 112.5, 157.5, 202.5, 247.5, 292.5, 337.5].map((deg, idx) => (
-          <motion.ellipse
-            key={`inner-${deg}`}
-            cx="0"
-            cy="-22"
-            rx="12"
-            ry="22"
-            transform={`rotate(${deg})`}
-            fill="#FFFAF7"
-            fillOpacity="0.92"
-            stroke="#D6B887"
-            strokeWidth="1"
-            initial={animateBloom ? { scale: 0.15, opacity: 0 } : false}
-            animate={{ scale: 1, opacity: 0.95 }}
-            transition={{ duration: 0.85, delay: 0.45 + idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-          />
-        ))}
-        <motion.circle
-          r="15"
-          fill="#D6B887"
-          stroke="#793D58"
-          strokeWidth="1.4"
-          initial={animateBloom ? { scale: 0 } : false}
-          animate={{ scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.85, type: 'spring' }}
-        />
-        <circle r="6" fill="#FFF1E3" />
-      </g>
-    </svg>
+    <div
+      className={`relative flex items-center justify-center ${className}`}
+      aria-hidden="true"
+    >
+      {/* Warm golden-rose radial aura */}
+      <motion.div
+        initial={animateBloom ? { scale: 0.4, opacity: 0 } : false}
+        animate={{ scale: [0.95, 1.08, 1], opacity: 0.9 }}
+        transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+        className="pointer-events-none absolute inset-1 rounded-full bg-[radial-gradient(circle,rgba(255,241,227,0.95)_0%,rgba(243,182,203,0.48)_48%,transparent_72%)] blur-md"
+      />
+      {/* Floating golden sparkles */}
+      <span className="animate-sparkle pointer-events-none absolute top-2 right-3 text-sm text-[#D6B887]">
+        ✦
+      </span>
+      <span
+        style={{ animationDelay: '0.8s' }}
+        className="animate-sparkle pointer-events-none absolute bottom-4 left-3 text-xs text-[#C97D98]"
+      >
+        ✦
+      </span>
+      {/* Real photorealistic Sarah Bernhardt Peony blooming smoothly in 3D */}
+      <motion.img
+        src="/assets/flowers/peony.webp"
+        alt=""
+        initial={animateBloom ? { scale: 0.25, opacity: 0, rotate: -10, y: 14 } : false}
+        animate={{ scale: 1, opacity: 1, rotate: 0, y: 0 }}
+        transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 h-full w-full object-contain drop-shadow-[0_14px_20px_rgba(121,61,88,0.28)]"
+      />
+    </div>
   );
 }
