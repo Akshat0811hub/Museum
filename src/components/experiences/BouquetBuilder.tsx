@@ -509,7 +509,7 @@ export function BouquetBuilder() {
               <div
                 aria-hidden="true"
                 style={{ transform: 'translateZ(-36px)' }}
-                className="pointer-events-none absolute top-[22%] left-1/2 h-[220px] w-[200px] -translate-x-1/2 rounded-full bg-[#49343D]/15 blur-2xl"
+                className="pointer-events-none absolute inset-x-0 top-[22%] mx-auto h-[220px] w-[200px] rounded-full bg-[#49343D]/15 blur-2xl"
               />
 
               {/* Layer 1: Back Multi-Fold Florist Wrapping Paper */}
@@ -582,14 +582,12 @@ export function BouquetBuilder() {
                           scale: p.scale,
                           x: p.xOffset,
                           y: p.yOffset,
+                          z: p.zDepth,
                           rotate: p.angle,
                         }}
                         exit={{ opacity: 0, scale: 0.3, y: -20 }}
                         transition={{ type: 'spring', stiffness: 195, damping: 18 }}
-                        style={{
-                          zIndex: p.zIndex,
-                          transform: `translateZ(${p.zDepth}px)`,
-                        }}
+                        style={{ zIndex: p.zIndex }}
                         className="pointer-events-none absolute top-[54px] left-1/2 -ml-[58px] w-[116px] origin-bottom sm:top-[64px] sm:-ml-[68px] sm:w-[136px]"
                       >
                         <img

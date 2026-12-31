@@ -69,7 +69,7 @@ export function LittleNote() {
                     <span className="text-xl">♡</span>
                   </div>
 
-                  <span className="text-handwritten absolute bottom-3 left-1/2 -translate-x-1/2 text-lg text-[#793D58]/80">
+                  <span className="text-handwritten absolute inset-x-0 bottom-3 text-center text-lg text-[#793D58]/80">
                     For {personalization.herName}
                   </span>
                 </div>

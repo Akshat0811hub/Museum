@@ -75,7 +75,7 @@ export function SecretEnvelope() {
                     <span className="text-2xl">♡</span>
                   </div>
 
-                  <span className="text-handwritten absolute bottom-3.5 left-1/2 -translate-x-1/2 text-xl text-[#793D58]">
+                  <span className="text-handwritten absolute inset-x-0 bottom-3.5 text-center text-xl text-[#793D58]">
                     For {personalization.herName} · Open Gently
                   </span>
                 </div>

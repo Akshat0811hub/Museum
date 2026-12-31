@@ -107,7 +107,7 @@ export function App() {
             className="pointer-events-none fixed inset-0 z-40"
           >
             <AmbientPetals density="festive" className="absolute inset-0" />
-            <div className="fixed top-20 left-1/2 -translate-x-1/2 rounded-full border border-[#D6B887]/70 bg-[#FFFAF7]/95 px-5 py-2 text-xs font-medium text-[#793D58] shadow-lg">
+            <div className="fixed inset-x-0 top-20 mx-auto w-fit rounded-full border border-[#D6B887]/70 bg-[#FFFAF7]/95 px-5 py-2 text-xs font-medium text-[#793D58] shadow-lg">
               ✦ Hidden Rose Petal Shower Unlocked ✦
             </div>
           </motion.div>

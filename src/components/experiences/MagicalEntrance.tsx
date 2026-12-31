@@ -156,7 +156,7 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
               {/* Shadow beneath box */}
               <div
                 aria-hidden="true"
-                className="absolute -bottom-3 left-1/2 h-6 w-36 -translate-x-1/2 rounded-full bg-[#793D58]/20 blur-md"
+                className="absolute inset-x-0 -bottom-2 mx-auto h-6 w-36 rounded-full bg-[#793D58]/20 blur-md"
               />
 
               {/* Inner golden glow when lid lifts */}
@@ -177,14 +177,14 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
                 {/* 3D side shading */}
                 <div className="absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#793D58]/16 to-transparent" />
                 <div className="absolute inset-y-0 left-0 w-8 bg-gradient-to-r from-[#FFFAF7]/35 to-transparent" />
-                {/* Vertical satin ribbon */}
+                {/* Vertical satin ribbon — centered with inset-x-0 mx-auto so Framer Motion scaleY never shifts it */}
                 <motion.div
                   animate={stage !== 'idle' ? { scaleY: 0.3, opacity: 0.25 } : { scaleY: 1, opacity: 1 }}
                   transition={{ duration: 0.45 }}
-                  className="absolute inset-y-0 left-1/2 w-7 -translate-x-1/2 bg-gradient-to-r from-[#C8A46C] via-[#F5E1B9] to-[#C8A46C] shadow-inner"
+                  className="absolute inset-x-0 inset-y-0 mx-auto w-7 bg-gradient-to-r from-[#C8A46C] via-[#F5E1B9] to-[#C8A46C] shadow-inner"
                 />
-                {/* Subtle monogram tag */}
-                <div className="absolute right-3 bottom-3 rounded-full bg-[#FFFAF7]/85 px-2 py-0.5 text-[9px] font-medium tracking-widest text-[#793D58] shadow-sm">
+                {/* Subtle monogram tag tucked cleanly in bottom-right */}
+                <div className="absolute right-2 bottom-2.5 rounded-full bg-[#FFFAF7]/90 px-2 py-0.5 text-[8.5px] font-semibold tracking-wider text-[#793D58] shadow-sm">
                   FOR YOU ♡
                 </div>
               </div>
@@ -199,15 +199,15 @@ export function MagicalEntrance({ onComplete }: MagicalEntranceProps) {
                       : { y: 0, rotate: 0 }
                 }
                 transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute top-11 right-2 left-2 z-10 h-11 rounded-xl border border-[#D6B887]/80 bg-gradient-to-b from-[#FFFAF7] via-[#FBE4EC] to-[#F3B6CB] shadow-[0_8px_18px_-6px_rgba(121,61,88,0.28)]"
+                className="absolute right-2 bottom-[108px] left-2 z-10 h-11 rounded-xl border border-[#D6B887]/80 bg-gradient-to-b from-[#FFFAF7] via-[#FBE4EC] to-[#F3B6CB] shadow-[0_8px_18px_-6px_rgba(121,61,88,0.28)]"
               >
-                {/* Lid ribbon stripe */}
-                <div className="absolute inset-y-0 left-1/2 w-7 -translate-x-1/2 bg-gradient-to-r from-[#C8A46C] via-[#F7E6C4] to-[#C8A46C]" />
+                {/* Lid ribbon stripe — exact same centered alignment as base ribbon */}
+                <div className="absolute inset-x-0 inset-y-0 mx-auto w-7 bg-gradient-to-r from-[#C8A46C] via-[#F7E6C4] to-[#C8A46C]" />
 
-                {/* Sculpted Satin Bow */}
+                {/* Sculpted Satin Bow — centered with inset-x-0 mx-auto so Framer Motion scale never shifts it */}
                 <motion.svg
                   viewBox="0 0 120 56"
-                  className="absolute -top-9 left-1/2 h-14 w-28 -translate-x-1/2 drop-shadow-sm"
+                  className="absolute inset-x-0 -top-9 mx-auto h-14 w-28 drop-shadow-sm"
                   animate={
                     stage === 'untying'
                       ? { scaleX: 1.28, scaleY: 0.72, opacity: 0.35 }

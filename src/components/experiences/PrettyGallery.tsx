@@ -142,12 +142,11 @@ export function PrettyGallery() {
           return (
             <motion.figure
               key={photo.id}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 18, rotate: rotation }}
+              animate={{ opacity: 1, y: 0, rotate: rotation }}
               transition={{ duration: 0.45, delay: index * 0.06 }}
               whileHover={{ y: -4, rotate: 0 }}
-              style={{ rotate: `${rotation}deg` }}
-              className={`group relative break-inside-avoid transition-transform ${
+              className={`group relative break-inside-avoid transition-shadow ${
                 style === 'film'
                   ? 'rounded-xl bg-[#49343D] p-3 text-[#FFF1E3] shadow-lg'
                   : style === 'polaroid'
